@@ -1,7 +1,7 @@
 const STORAGE_KEY = 'feedback-form-state';
 
 // Стан форми — оголошений поза функціями, спочатку порожні рядки
-let formState = {
+let formData = {
   email: '',
   message: '',
 };
@@ -19,27 +19,27 @@ function handleInput(event) {
   const { name, value } = event.target;
 
   // Зберігаємо тільки поля email і message, без пробілів по краях
-  if (!(name in formState)) {
+  if (!(name in formData)) {
     return;
   }
 
-  formState[name] = value.trim();
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(formState));
+  formData[name] = value.trim();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
 }
 
 function handleSubmit(event) {
   event.preventDefault();
 
-  if (formState.email === '' || formState.message === '') {
+  if (formData.email === '' || formData.message === '') {
     alert('Fill please all fields');
     return;
   }
 
-  console.log(formState);
+  console.log(formData);
 
   // Очищаємо сховище, об'єкт стану і поля форми
   localStorage.removeItem(STORAGE_KEY);
-  formState = { email: '', message: '' };
+  formData = { email: '', message: '' };
   form.reset();
 }
 
@@ -54,11 +54,11 @@ function populateForm() {
     const parsedData = JSON.parse(savedData);
 
     // ?? '' — щоб у полях ніколи не з'являлося undefined
-    formState.email = parsedData.email ?? '';
-    formState.message = parsedData.message ?? '';
+    formData.email = parsedData.email ?? '';
+    formData.message = parsedData.message ?? '';
 
-    form.elements.email.value = formState.email;
-    form.elements.message.value = formState.message;
+    form.elements.email.value = formData.email;
+    form.elements.message.value = formData.message;
   } catch (error) {
     console.log('Не вдалося прочитати дані форми зі сховища');
   }
